@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "OCO",
+    "CUC",
+    "SCS"
+  ],
+  "key": {
+    "O": {
+      "type": "forge:ore_dict",
+      "ore": "obsidian"
+    },
+    "S": {
+      "item": "minecraft:soul_sand"
+    },
+    "C": {
+      "item": "minecraft:magma_cream"
+    },
+    "U": {
+      "item": "rats:rat_upgrade_basic",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_demon"
+  }
+}

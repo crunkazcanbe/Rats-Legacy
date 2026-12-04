@@ -1,0 +1,58 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '4.0.0-preview1'
+group = 'com.github.alexthe666.rats'
+archivesBaseName = 'Rats-Legacy'
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+compileJava.options.encoding = 'UTF-8'
+
+minecraft {
+    mappings channel: 'stable', version: '39-1.12'
+}
+
+repositories {
+    maven { url = "https://maven.minecraftforge.net/" }
+    flatDir { dirs 'libs' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+    // LLibrary is a hard runtime dependency (animations, model loader) - not packed
+    compileOnly fg.deobf("blank:llibrary:1.7.20")
+    compileOnly files("libs/llibrarycore-1.0.11.jar")
+    // optional integrations - compile only, never packed
+    compileOnly fg.deobf("blank:jei_1.12.2:4.16.1.1013")
+    compileOnly fg.deobf("blank:mantle:1.3.3.55")
+    compileOnly fg.deobf("blank:tconstruct:2.13.0.183")
+    compileOnly fg.deobf("blank:thaumcraft:6.1.26")
+    compileOnly files("libs/crafttweaker-4.1.20.715.jar")
+}
+
+processResources {
+    inputs.property 'version', project.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': '1.12.2'
+    }
+    from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
+}
+
+jar {
+    manifest {
+        attributes 'FMLCorePlugin': 'com.github.alexthe666.rats.server.asm.RatsPlugin', 'FMLCorePluginContainsFMLMod': 'true'
+    }
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE.md') { into 'META-INF' }
+}
+jar.finalizedBy('reobfJar')

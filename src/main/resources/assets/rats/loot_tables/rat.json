@@ -1,0 +1,123 @@
+{
+  "pools": [
+    {
+      "name": "rat",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "rats:rat_pelt",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 0,
+                "max": 1
+              }
+            },
+            {
+              "function": "looting_enchant",
+              "count": {
+                "min": 0,
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rat",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "rats:raw_rat",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "furnace_smelt",
+              "conditions": [
+                {
+                  "condition": "entity_properties",
+                  "entity": "this",
+                  "properties": {
+                    "on_fire": true
+                  }
+                }
+              ]
+            },
+            {
+              "function": "looting_enchant",
+              "count": {
+                "min": 0,
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fragment",
+      "conditions": [
+        {
+          "condition": "random_chance_with_looting",
+          "chance": 0.01,
+          "looting_multiplier": 0.02
+        }
+      ],
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "rats:rat_upgrade_fragment",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "name": "rat_skull",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "rats:rat_skull",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "killed_by_player"
+        },
+        {
+          "condition": "random_chance_with_looting",
+          "chance": 0.05,
+          "looting_multiplier": 0.05
+        }
+      ]
+    },
+    {
+      "name": "tangled_rat_tails",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "rats:tangled_rat_tails",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "killed_by_player"
+        },
+        {
+          "condition": "random_chance_with_looting",
+          "chance": 0.01,
+          "looting_multiplier": 0.01
+        }
+      ]
+    }
+  ]
+}

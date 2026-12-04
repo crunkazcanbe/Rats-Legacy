@@ -1,0 +1,239 @@
+{
+  "rat_santa": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_santa_0",
+      "rats:rat_santa_1"
+    ]
+  },
+  "rat_poop": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_poop_0",
+      "rats:rat_poop_1",
+      "rats:rat_poop_2"
+    ]
+  },
+  "mice_on_venus": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "minecraft:music/game/piano3",
+        "stream": true
+      }
+    ]
+  },
+  "black_death_die": {
+    "category": "neutral",
+    "sounds": [
+      "rats:black_death_die_0",
+      "rats:black_death_die_1"
+    ]
+  },
+  "black_death_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rats:black_death_hurt_0",
+      "rats:black_death_hurt_1",
+      "rats:black_death_hurt_2",
+      "rats:black_death_hurt_3"
+    ]
+  },
+  "black_death_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rats:black_death_idle_0",
+      "rats:black_death_idle_1",
+      "rats:black_death_idle_2",
+      "rats:black_death_idle_3",
+      "rats:black_death_idle_4"
+    ]
+  },
+  "living_mice": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "minecraft:music/game/hal2",
+        "stream": true
+      }
+    ]
+  },
+  "rat_laser": {
+    "category": "neutral",
+    "sounds": [
+      "rats:laser_0",
+      "rats:laser_1"
+    ]
+  },
+  "neoratlantean_loop": {
+    "category": "neutral",
+    "sounds": [
+      "rats:neoratlantean_loop"
+    ]
+  },
+  "neoratlantean_summon": {
+    "category": "neutral",
+    "sounds": [
+      "rats:neoratlantean_summon_0"
+    ]
+  },
+  "neoratlantean_die": {
+    "category": "neutral",
+    "sounds": [
+      "rats:neoratlantean_die_0"
+    ]
+  },
+  "neoratlantean_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rats:neoratlantean_hurt_0",
+      "rats:neoratlantean_hurt_1",
+      "rats:neoratlantean_hurt_2",
+      "rats:neoratlantean_hurt_3"
+    ]
+  },
+  "neoratlantean_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rats:neoratlantean_idle_0",
+      "rats:neoratlantean_idle_1",
+      "rats:neoratlantean_idle_2",
+      "rats:neoratlantean_idle_3"
+    ]
+  },
+  "ratlantean_automaton_die": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_automaton_die_0"
+    ]
+  },
+  "ratlantean_automaton_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_automaton_hurt_0"
+    ]
+  },
+  "ratlantean_automaton_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_automaton_idle_0",
+      "rats:ratlantean_automaton_idle_1",
+      "rats:ratlantean_automaton_idle_2",
+      "rats:ratlantean_automaton_idle_3"
+    ]
+  },
+  "ratlantean_spirit_die": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_spirit_die_0"
+    ],
+    "subtitle": "subtitle.rats.ratlantean_spirit_hurt"
+  },
+  "ratlantean_spirit_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_spirit_hurt_0",
+      "rats:ratlantean_spirit_hurt_1"
+    ],
+    "subtitle": "subtitle.rats.ratlantean_spirit_hurt"
+  },
+  "ratlantean_spirit_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rats:ratlantean_spirit_idle_0",
+      "rats:ratlantean_spirit_idle_1",
+      "rats:ratlantean_spirit_idle_2"
+    ],
+    "subtitle": "subtitle.rats.ratlantean_spirit_idle"
+  },
+  "piper_loop": {
+    "category": "neutral",
+    "sounds": [
+      "rats:piper_loop"
+    ]
+  },
+  "rat_flute_no_funny": {
+    "category": "neutral",
+    "sounds": [
+      "rats:flute_0",
+      "rats:flute_1",
+      "rats:flute_3"
+    ],
+    "subtitle": "subtitle.rats.rat_flute"
+  },
+  "rat_flute": {
+    "category": "neutral",
+    "sounds": [
+      "rats:flute_0",
+      "rats:flute_1",
+      "rats:flute_2",
+      "rats:flute_3"
+    ],
+    "subtitle": "subtitle.rats.rat_flute"
+  },
+  "rat_dig": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_dig_0",
+      "rats:rat_dig_1",
+      "rats:rat_dig_2"
+    ],
+    "subtitle": "subtitle.rats.rat_dig"
+  },
+  "rat_plague": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_plague_0",
+      "rats:rat_plague_1",
+      "rats:rat_plague_2"
+    ],
+    "subtitle": "subtitle.rats.rat_plague"
+  },
+  "rat_die": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_die_0",
+      "rats:rat_die_1"
+    ],
+    "subtitle": "subtitle.rats.rat_dies"
+  },
+  "rat_hurt": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_hurt_0",
+      "rats:rat_hurt_1",
+      "rats:rat_hurt_2"
+    ],
+    "subtitle": "subtitle.rats.rat_hurt"
+  },
+  "rat_idle": {
+    "category": "neutral",
+    "sounds": [
+      "rats:rat_idle_0",
+      "rats:rat_idle_1",
+      "rats:rat_idle_2"
+    ],
+    "subtitle": "subtitle.rats.rat_idle"
+  },
+  "potion_effect_begin": {
+    "category": "neutral",
+    "sounds": [
+      "rats:potion_effect_begin"
+    ]
+  },
+  "potion_effect_end": {
+    "category": "neutral",
+    "sounds": [
+      "rats:potion_effect_end"
+    ]
+  },
+  "rat_whistle": {
+    "category": "player",
+    "sounds": [
+      "rats:whistle_0",
+      "rats:whistle_1",
+      "rats:whistle_2"
+    ],
+    "subtitle": "subtitle.rats.rat_whistle"
+  }
+}

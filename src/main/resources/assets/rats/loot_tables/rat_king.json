@@ -1,0 +1,6 @@
+{"pools":[
+ {"name":"token","rolls":1,"entries":[{"type":"item","name":"rats:token_piece","weight":1}],"conditions":[{"condition":"random_chance_with_looting","chance":0.5,"looting_multiplier":0.25}]},
+ {"name":"filth","rolls":1,"entries":[{"type":"item","name":"rats:filth","weight":1,"functions":[{"function":"set_count","count":{"min":1,"max":3}}]}]},
+ {"name":"crown","rolls":1,"entries":[{"type":"item","name":"rats:rat_king_crown","weight":1}]},
+ {"name":"tails","rolls":1,"entries":[{"type":"item","name":"rats:tangled_rat_tails","weight":1}]}
+]}

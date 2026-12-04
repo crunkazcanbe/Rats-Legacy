@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "FBF",
+    "SUS",
+    "FBF"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "B": {
+      "type": "forge:ore_dict",
+      "ore": "bone"
+    },
+    "S": {
+      "item": "rats:rat_skull"
+    },
+    "U": {
+      "item": "rats:rat_upgrade_basic",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_undead"
+  }
+}

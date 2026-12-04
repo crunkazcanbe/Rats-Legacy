@@ -1,0 +1,26 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "WGW",
+    "GUG",
+    "BGB"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:nether_wart"
+    },
+    "G": {
+      "item": "minecraft:speckled_melon"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    },
+    "U": {
+      "item": "rats:rat_upgrade_basic",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_remedy"
+  }
+}

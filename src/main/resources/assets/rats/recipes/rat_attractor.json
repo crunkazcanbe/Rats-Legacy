@@ -1,0 +1,1 @@
+{"type":"forge:ore_shaped","pattern":["RLR","RCR"],"key":{"R":{"type":"forge:ore_dict","ore":"dustRedstone"},"L":{"item":"rats:rat_lantern"},"C":{"item":"rats:block_of_cheese"}},"result":{"item":"rats:rat_attractor"}}

@@ -1,0 +1,14 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " B ",
+    "BIB",
+    "CBC"
+  ],
+  "key": {
+    "B": { "item": "minecraft:iron_bars" },
+    "I": { "type": "forge:ore_dict", "ore": "ingotIron" },
+    "C": { "type": "forge:ore_dict", "ore": "foodCheese" }
+  },
+  "result": { "item": "rats:rat_wheel", "count": 1 }
+}

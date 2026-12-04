@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "LTL",
+    "CUC",
+    "LCL"
+  ],
+  "key": {
+    "L": {
+      "type": "forge:ore_dict",
+      "ore": "blockLapis"
+    },
+    "T": {
+      "item": "rats:tangled_rat_tails"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "U": {
+      "item": "rats:rat_upgrade_basic",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_tick_accelerator"
+  }
+}

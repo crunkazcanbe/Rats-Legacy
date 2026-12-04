@@ -1,0 +1,9 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [" D ", "DSD", " D "],
+  "key": {
+    "S": { "item": "minecraft:sponge", "data": 0 },
+    "D": { "type": "forge:ore_dict", "ore": "dye" }
+  },
+  "result": { "item": "rats:dye_sponge", "count": 1 }
+}

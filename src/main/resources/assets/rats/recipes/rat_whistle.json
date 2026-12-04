@@ -1,0 +1,1 @@
+{"type":"forge:ore_shaped","pattern":["ICI"," II"],"key":{"I":{"type":"forge:ore_dict","ore":"ingotIron"},"C":{"type":"forge:ore_dict","ore":"foodCheese"}},"result":{"item":"rats:rat_whistle"}}

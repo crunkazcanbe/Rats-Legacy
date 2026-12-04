@@ -1,0 +1,23 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SSS",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:ore_dict",
+      "ore": "plasticOrGlass"
+    },
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "listAllseed"
+    }
+  },
+  "result": {
+    "item": "rats:rat_seed_bowl",
+    "count": 1
+
+  }
+}

@@ -1,0 +1,5 @@
+{"variants": {
+ "powered=false,up=false": {"model": "rats:rat_attractor_no_chain"},
+ "powered=false,up=true": {"model": "rats:rat_attractor"},
+ "powered=true,up=false": {"model": "rats:rat_attractor_active_no_chain"},
+ "powered=true,up=true": {"model": "rats:rat_attractor_active"}}}
