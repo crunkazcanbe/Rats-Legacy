@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " I ",
+  "ITI",
+  " I "
+ ],
+ "key": {
+  "I": {
+   "item": "rats:oratchalcum_ingot"
+  },
+  "T": {
+   "item": "minecraft:diamond_hoe"
+  }
+ },
+ "result": {
+  "item": "rats:ratlantis_hoe",
+  "count": 1
+ }
+}

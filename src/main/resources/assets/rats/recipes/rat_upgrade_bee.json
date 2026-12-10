@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BCB",
+    "CUC",
+    "BCB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:sugar"
+    },
+    "C": {
+      "item": "minecraft:wool",
+      "data": 4
+    },
+    "U": {
+      "item": "rats:rat_upgrade_flight"
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_bee"
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "EGE",
+  "PUP",
+  "EBE"
+ ],
+ "key": {
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "blockEmerald"
+  },
+  "E": {
+   "type": "forge:ore_dict",
+   "ore": "gemEmerald"
+  },
+  "G": {
+   "item": "rats:golden_rat_skull"
+  },
+  "P": {
+   "item": "rats:rat_paw"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_pickpocket",
+  "count": 1
+ }
+}

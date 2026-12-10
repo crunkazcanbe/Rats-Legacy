@@ -1,0 +1,27 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "ACA",
+  "IUI",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:arrow"
+  },
+  "C": {
+   "item": "rats:rat_upgrade_bow"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_crossbow",
+  "count": 1
+ }
+}

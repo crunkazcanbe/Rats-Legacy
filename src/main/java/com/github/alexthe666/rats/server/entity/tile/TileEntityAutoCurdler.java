@@ -31,7 +31,7 @@ import javax.annotation.Nullable;
 public class TileEntityAutoCurdler extends TileEntity implements ITickable, ISidedInventory {
 
     private static final int[] SLOTS_TOP = new int[]{0};
-    private static final int[] SLOTS_BOTTOM = new int[]{1};
+    private static final int[] SLOTS_BOTTOM = new int[]{1, 0}; // 0: emptied buckets can leave too (else a hopper line clogs after one milk bucket)
     public int ticksExisted;
     public FluidTank tank = new FluidTank(Fluid.BUCKET_VOLUME * 5);
     net.minecraftforge.items.IItemHandler handlerTop = new net.minecraftforge.items.wrapper.SidedInvWrapper(this, net.minecraft.util.EnumFacing.UP);
@@ -289,10 +289,8 @@ public class TileEntityAutoCurdler extends TileEntity implements ITickable, ISid
 
     @Override
     public boolean canExtractItem(int index, ItemStack stack, EnumFacing direction) {
-        if (direction == EnumFacing.DOWN && index == 1) {
-            Item item = stack.getItem();
-            return true;
-        }
+        if (direction == EnumFacing.DOWN && index == 1) return true;
+        if (direction == EnumFacing.DOWN && index == 0) return stack.getItem() == Items.BUCKET;
         return false;
     }
 

@@ -235,6 +235,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         this.tasks.addTask(3, new RatAIFollowOwner(this, 1.33D, 3.0F, 1.0F));
         this.tasks.addTask(5, new RatAIFleeSun(this, 1.66D));
         this.tasks.addTask(5, this.aiSit = new RatAISit(this));
+        this.tasks.addTask(4, new com.github.alexthe666.rats.server.entity.ai.RatAIPatrol(this));
         this.tasks.addTask(6, new RatAIWander(this, 1.0D));
         this.tasks.addTask(6, new RatAIWanderFlight(this));
         this.tasks.addTask(6, new RatAIWanderAquatic(this));
@@ -250,6 +251,9 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
                     return entity instanceof EntityPlayer && !entity.isOnSameTeam(EntityRat.this) && entity.getItemStackFromSlot(EntityEquipmentSlot.HEAD).getItem() != RatsItemRegistry.BLACK_DEATH_MASK && entity.world.getDifficulty() != EnumDifficulty.PEACEFUL;
                 } else {
                     if (entity instanceof EntityTameable && ((EntityTameable) entity).isTamed()) {
+                        return false;
+                    }
+                    if (!RatLegacyUpgrades.passesMobFilter(EntityRat.this, entity)) {
                         return false;
                     }
                     if (EntityRat.this.shouldHuntMonsters()) {
@@ -277,8 +281,11 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK) && !(aiHarvest instanceof RatAIHarvestTrees)) {
             aiHarvest = new RatAIHarvestTrees(this);
         }
-        if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) && !(aiHarvest instanceof RatAIHarvestMine)) {
+        if (this.hasMinerUpgrade() && !(aiHarvest instanceof RatAIHarvestMine)) {
             aiHarvest = new RatAIHarvestMine(this);
+        }
+        if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_QUARRY)) {
+            aiHarvest = new com.github.alexthe666.rats.server.entity.ai.RatAIHarvestQuarry(this);
         }
         if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) && !(aiHarvest instanceof RatAIHarvestFarmer)) {
             aiHarvest = new RatAIHarvestFarmer(this);
@@ -542,6 +549,11 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         compound.setInteger("Command", this.getCommandInteger());
         compound.setInteger("ColorVariant", this.getColorVariant());
         compound.setInteger("RatDyeColor", this.getDyeColor());
+        if (!this.patrolNodes.isEmpty()) {
+            net.minecraft.nbt.NBTTagList nodes = new net.minecraft.nbt.NBTTagList();
+            for (BlockPos p : this.patrolNodes) nodes.appendTag(new net.minecraft.nbt.NBTTagLong(p.toLong()));
+            compound.setTag("PatrolNodes", nodes);
+        }
         compound.setInteger("RespawnCountdown", this.getRespawnCountdown());
         compound.setInteger("RatKingTransformTicks", ratKingTransformTicks);
         compound.setBoolean("Plague", this.hasPlague());
@@ -629,6 +641,9 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         this.setOwnerMonster(compound.getBoolean("OwnerMonster"));
         this.setColorVariant(compound.getInteger("ColorVariant"));
         this.setDyeColor(compound.hasKey("RatDyeColor") ? compound.getInteger("RatDyeColor") : -1);
+        this.patrolNodes.clear();
+        net.minecraft.nbt.NBTTagList nodes = compound.getTagList("PatrolNodes", 4);
+        for (int i = 0; i < nodes.tagCount(); i++) this.patrolNodes.add(BlockPos.fromLong(((net.minecraft.nbt.NBTTagLong) nodes.get(i)).getLong()));
         this.setRespawnCountdown(compound.getInteger("RespawnCountdown"));
         ratKingTransformTicks = compound.getInteger("RatKingTransformTicks");
         if (ratInventory != null) {
@@ -766,6 +781,9 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         this.dataManager.set(RESPAWN_COUNTDOWN, Integer.valueOf(ticks));
     }
 
+    /** Patrol route (Rats 1.20 PATROL command), set with the Patrol Staff. */
+    public final java.util.List<BlockPos> patrolNodes = new java.util.ArrayList<>();
+
     public int getDyeColor() {
         return this.dataManager.get(DYE_COLOR).intValue();
     }
@@ -869,7 +887,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
     }
 
     public boolean isAttackCommand() {
-        return getCommandInteger() == 0 || getCommandInteger() == 2 || getCommandInteger() == 3 || getCommandInteger() == 7;
+        return getCommandInteger() == 0 || getCommandInteger() == 2 || getCommandInteger() == 3 || getCommandInteger() == 7 || getCommandInteger() == 8;
     }
 
     public boolean isHarvestCommand() {
@@ -895,6 +913,9 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
             if (this.hasPlague() && entityIn instanceof EntityLivingBase && rollForPlague((EntityLivingBase) entityIn)) {
                 ((EntityLivingBase) entityIn).addPotionEffect(new PotionEffect(RatsMod.PLAGUE_POTION, RatsMod.CONFIG_OPTIONS.plagueEffectDuration * 20));
                 //System.out.println("PLAGUED");
+            }
+            if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BEE) && entityIn instanceof EntityLivingBase) {
+                ((EntityLivingBase) entityIn).addPotionEffect(new PotionEffect(MobEffects.POISON, 1200, 1));
             }
             if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FERAL_BITE)) {
                 entityIn.attackEntityFrom(DamageSource.causeMobDamage(this), 5F);
@@ -930,6 +951,19 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
             this.onUpgradeChanged();
         }
         super.onLivingUpdate();
+        if (!this.world.isRemote && this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BEE) && this.ticksExisted % 500 == 0 && this.rand.nextInt(3) == 0) {
+            // bee upgrade: pollinate - bone-meal one growable plant within 3 blocks
+            for (int tries = 0; tries < 12; tries++) {
+                net.minecraft.util.math.BlockPos p = new net.minecraft.util.math.BlockPos(this).add(this.rand.nextInt(7) - 3, this.rand.nextInt(3) - 1, this.rand.nextInt(7) - 3);
+                net.minecraft.block.state.IBlockState st = this.world.getBlockState(p);
+                if (st.getBlock() instanceof net.minecraft.block.IGrowable && !(st.getBlock() instanceof net.minecraft.block.BlockGrass)
+                        && ((net.minecraft.block.IGrowable) st.getBlock()).canGrow(this.world, p, st, false)) {
+                    ((net.minecraft.block.IGrowable) st.getBlock()).grow(this.world, this.rand, p, st);
+                    this.world.playEvent(2005, p, 0);
+                    break;
+                }
+            }
+        }
         com.github.alexthe666.rats.server.entity.RatLegacyUpgrades.tick(this);
         if (ratKingTransformTicks > 0 && !world.isRemote) {
             ratKingTransformTicks++;
@@ -1528,7 +1562,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
     }
 
     private boolean shouldSitDuringAnimation() {
-        return !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_PLATTER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_CHRISTMAS);
+        return !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_PLATTER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK) && !this.hasMinerUpgrade() && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_CHRISTMAS);
     }
 
     public void createBabiesFrom(EntityRat mother, EntityRat father) {
@@ -2128,6 +2162,8 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
             if (((EntityPlayer) riding).isElytraFlying()) {
                 this.dismountRidingEntity();
             }
+        } else if (riding != null && riding.isPassenger(this)) {
+            riding.updatePassenger(this); // mounts, rattling gun, boats
         }
     }
 
@@ -2186,6 +2222,19 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
                     this.playSound(SoundEvents.ENTITY_ITEM_PICKUP, 1, 1.5F);
                     player.swingArm(hand);
                     return true;
+                }
+                if (itemstack.getItem() == RatsItemRegistry.RATBOW_ESSENCE) {
+                    int dye = 101 + com.github.alexthe666.rats.server.items.ItemRatbowEssence.flagOf(itemstack);
+                    if (this.getDyeColor() != dye) {
+                        this.setDyeColor(dye);
+                        if (!player.isCreative()) itemstack.shrink(1);
+                        for (int i = 0; i < 8; i++) {
+                            this.world.spawnParticle(net.minecraft.util.EnumParticleTypes.ITEM_CRACK, this.posX + (this.rand.nextFloat() - 0.5F) * this.width * 2, this.posY + this.rand.nextFloat() * this.height, this.posZ + (this.rand.nextFloat() - 0.5F) * this.width * 2, this.rand.nextGaussian() * 0.02D, 0.05D, this.rand.nextGaussian() * 0.02D, Item.getIdFromItem(RatsItemRegistry.RATBOW_ESSENCE));
+                        }
+                        this.playSound(SoundEvents.EVOCATION_ILLAGER_CAST_SPELL, 1, 1.6F);
+                        player.swingArm(hand);
+                        return true;
+                    }
                 }
                 if (itemstack.getItem() == Item.getItemFromBlock(com.github.alexthe666.rats.server.blocks.RatsBlockRegistry.DYE_SPONGE) && this.isDyed()) {
                     this.setDyeColor(-1);
@@ -2303,7 +2352,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
     }
 
     public void fall(float distance, float damageMultiplier) {
-        if (!this.hasFlight() && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) && !this.inTube()) {
+        if (!this.hasFlight() && !this.hasMinerUpgrade() && !this.inTube()) {
             super.fall(distance, damageMultiplier);
         }
     }
@@ -2433,7 +2482,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
     }
 
     public boolean shouldHuntMonsters() {
-        return this.getCommandInteger() == 7 || !this.isTamed() && this.hasPlague();
+        return this.getCommandInteger() == 7 || this.getCommandInteger() == 8 || !this.isTamed() && this.hasPlague();
     }
 
     public String getName() {
@@ -2511,7 +2560,7 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         if(stack.isEmpty()){
             return false;
         }
-        if ((this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BLACKLIST) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_WHITELIST)) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER)) {
+        if ((this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BLACKLIST) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_WHITELIST)) && !this.hasMinerUpgrade()) {
             NBTTagCompound nbttagcompound1;
             if (this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BLACKLIST)) {
                 nbttagcompound1 = this.getUpgrade(RatsItemRegistry.RAT_UPGRADE_BLACKLIST).getTagCompound();
@@ -2679,13 +2728,13 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
     }
 
     public boolean holdsItemInHandUpgrade() {
-        return this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_PLATTER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_SHEARS) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_CHRISTMAS);
+        return this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_PLATTER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK) || this.hasMinerUpgrade() || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_SHEARS) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_CHRISTMAS);
     }
 
     public boolean shouldNotIdleAnimation() {
         return this.holdInMouth && this.getAnimation() != EntityRat.ANIMATION_EAT && this.cookingProgress <= 0
                 && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_PLATTER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_LUMBERJACK)
-                && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_SHEARS);
+                && !this.hasMinerUpgrade() && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FARMER) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FISHERMAN) && !this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_SHEARS);
     }
 
     private void onUpgradeChanged() {
@@ -2876,8 +2925,13 @@ public class EntityRat extends EntityTameable implements IAnimatedEntity {
         return 0;
     }
 
+    /** Miner or Ore Miner (Rats 1.20 rat_upgrade_miner_ore: mines every ore). */
+    public boolean hasMinerUpgrade() {
+        return this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER_ORE) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_QUARRY);
+    }
+
     public boolean hasFlight() {
-        return this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FLIGHT) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_DRAGON);
+        return this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FLIGHT) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BEE) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_DRAGON) || this.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_ETHEREAL);
     }
 
     public boolean isOnSameTeam(Entity entityIn) {

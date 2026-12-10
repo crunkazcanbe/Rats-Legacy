@@ -16,6 +16,13 @@ public class ItemPiratCutlass extends ItemSword {
         this.setRegistryName(RatsMod.MODID, "pirat_cutlass");
     }
 
+    public ItemPiratCutlass(String name, ToolMaterial material) {
+        super(material);
+        this.setTranslationKey("rats." + name);
+        this.setCreativeTab(RatsMod.TAB);
+        this.setRegistryName(RatsMod.MODID, name);
+    }
+
     public Multimap<String, AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot equipmentSlot) {
         Multimap<String, AttributeModifier> multimap = HashMultimap.create();
         if (equipmentSlot == EntityEquipmentSlot.MAINHAND) {

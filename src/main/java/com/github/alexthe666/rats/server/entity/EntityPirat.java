@@ -124,9 +124,8 @@ public class EntityPirat extends EntityRat implements IRangedAttackMob, IRatlant
         this.setMale(this.getRNG().nextBoolean());
         this.setPlague(false);
         this.setToga(false);
-        this.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(RatsItemRegistry.PIRAT_CUTLASS));
-        this.setItemStackToSlot(EntityEquipmentSlot.HEAD, new ItemStack(RatsItemRegistry.PIRAT_HAT));
-        if (!this.isRiding()) {
+        this.equipPirat();
+        if (this.hasPiratBoat() && !this.isRiding()) {
             EntityPiratBoat boat = new EntityPiratBoat(world);
             boat.copyLocationAndAnglesFrom(this);
             if (!world.isRemote) {
@@ -136,6 +135,15 @@ public class EntityPirat extends EntityRat implements IRangedAttackMob, IRatlant
         }
         this.setCombatTask();
         return livingdata;
+    }
+
+    protected void equipPirat() {
+        this.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(RatsItemRegistry.PIRAT_CUTLASS));
+        this.setItemStackToSlot(EntityEquipmentSlot.HEAD, new ItemStack(RatsItemRegistry.PIRAT_HAT));
+    }
+
+    protected boolean hasPiratBoat() {
+        return true;
     }
 
     public boolean getCanSpawnHere() {

@@ -41,7 +41,7 @@ public class RatAIHarvestMine extends EntityAIBase {
 
     @Override
     public boolean shouldExecute() {
-        if (!this.entity.canMove() || !this.entity.isTamed() || this.entity.getCommand() != RatCommand.HARVEST || this.entity.isInCage() || !entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER)) {
+        if (!this.entity.canMove() || !this.entity.isTamed() || this.entity.getCommand() != RatCommand.HARVEST || this.entity.isInCage() || !(entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER) || entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER_ORE))) {
             return false;
         }
         if (!this.entity.getHeldItem(EnumHand.MAIN_HAND).isEmpty()) {
@@ -78,6 +78,11 @@ public class RatAIHarvestMine extends EntityAIBase {
     private boolean doesListContainBlock(World world, NonNullList<ItemStack> list, BlockPos pos) {
         IBlockState state = world.getBlockState(pos);
         ItemStack getStack = state.getBlock().getItem(world, pos, state);
+        if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_MINER_ORE) && !getStack.isEmpty()) {
+            for (int id : net.minecraftforge.oredict.OreDictionary.getOreIDs(getStack)) {
+                if (net.minecraftforge.oredict.OreDictionary.getOreName(id).startsWith("ore")) return true;
+            }
+        }
         for (ItemStack stack : list) {
             if (stack.isItemEqual(getStack)) {
                 return true;

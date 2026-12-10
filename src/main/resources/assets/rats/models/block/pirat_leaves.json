@@ -1,0 +1,6 @@
+{
+ "parent": "block/leaves",
+ "textures": {
+  "all": "rats:blocks/pirat_leaves"
+ }
+}

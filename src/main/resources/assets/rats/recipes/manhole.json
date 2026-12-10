@@ -1,0 +1,19 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "BBB",
+  "TTT"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:iron_bars"
+  },
+  "T": {
+   "item": "minecraft:iron_trapdoor"
+  }
+ },
+ "result": {
+  "item": "rats:manhole",
+  "count": 1
+ }
+}

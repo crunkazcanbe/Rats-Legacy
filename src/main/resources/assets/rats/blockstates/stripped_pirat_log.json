@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "rats:stripped_pirat_log"
+  },
+  "axis=z": {
+   "model": "rats:stripped_pirat_log",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "rats:stripped_pirat_log",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

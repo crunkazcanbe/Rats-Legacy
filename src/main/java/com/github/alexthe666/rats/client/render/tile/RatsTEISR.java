@@ -19,7 +19,13 @@ public class RatsTEISR extends TileEntityItemStackRenderer {
     private TileEntityUpgradeCombiner dummyCombiner = new TileEntityUpgradeCombiner();
     private TileEntityUpgradeSeparator dummySeparator = new TileEntityUpgradeSeparator();
 
+    private final RenderLegacyTiles.TrashCan renderTrashCan = new RenderLegacyTiles.TrashCan();
+    private final com.github.alexthe666.rats.server.entity.tile.TileEntityTrashCan dummyTrashCan = new com.github.alexthe666.rats.server.entity.tile.TileEntityTrashCan();
+
     public void renderByItem(ItemStack itemStackIn) {
+        if (itemStackIn.getItem() == Item.getItemFromBlock(RatsBlockRegistry.TRASH_CAN)) {
+            renderTrashCan.render(dummyTrashCan, 0, 0, 0, 0.0F, 0, 0.0F);
+        }
         if (itemStackIn.getItem() == Item.getItemFromBlock(RatsBlockRegistry.UPGRADE_COMBINER)) {
             renderUpgradeCombiner.render(dummyCombiner, 0, 0, 0, 0.0F, 0, 0.0F);
         }

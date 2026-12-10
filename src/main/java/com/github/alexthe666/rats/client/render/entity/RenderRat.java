@@ -35,6 +35,7 @@ public class RenderRat extends RenderLiving<EntityRat> {
     private static final ResourceLocation CARRAT_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_carrat_upgrade.png");
     private static final ResourceLocation PINKIE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/baby.png");
     private static final ResourceLocation ENDER_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_ender_upgrade.png");
+    private static final ResourceLocation BEE_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_bee_upgrade.png");
     private static final ResourceLocation AQUATIC_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_aquatic_upgrade.png");
     private static final ResourceLocation DRAGON_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_dragon_upgrade.png");
     private static final ResourceLocation JULIAN = new ResourceLocation("rats:textures/entity/rat/patreon/rat_julian.png");
@@ -45,6 +46,8 @@ public class RenderRat extends RenderLiving<EntityRat> {
     private static final ResourceLocation FRIAR = new ResourceLocation("rats:textures/entity/rat/patreon/rat_friar.png");
     private static final ResourceLocation RIDDLER = new ResourceLocation("rats:textures/entity/rat/patreon/rat_riddler.png");
     private static final ResourceLocation JOKER = new ResourceLocation("rats:textures/entity/rat/patreon/rat_joker.png");
+
+    private static final ResourceLocation IDOL_UPGRADE_TEXTURE = new ResourceLocation("rats:textures/entity/rat/rat_idol_upgrade.png");
 
     public RenderRat() {
         super(Minecraft.getMinecraft().getRenderManager(), RAT_MODEL, 0.15F);
@@ -124,6 +127,9 @@ public class RenderRat extends RenderLiving<EntityRat> {
         if (entity.isChild()) {
             return PINKIE_TEXTURE;
         } else {
+            if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_IDOL)) {
+                return IDOL_UPGRADE_TEXTURE;
+            }
             if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_UNDEAD)) {
                 return UNDEAD_UPGRADE_TEXTURE;
             }
@@ -141,6 +147,9 @@ public class RenderRat extends RenderLiving<EntityRat> {
             }
             if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_AQUATIC)) {
                 return AQUATIC_UPGRADE_TEXTURE;
+            }
+            if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BEE)) {
+                return BEE_UPGRADE_TEXTURE;
             }
             if (!entity.getCustomNameTag().isEmpty()) {
                 String str = entity.getCustomNameTag();

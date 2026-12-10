@@ -1,0 +1,6 @@
+{
+ "parent": "block/cross",
+ "textures": {
+  "cross": "rats:blocks/pirat_sapling"
+ }
+}

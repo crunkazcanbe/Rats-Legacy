@@ -1,0 +1,16 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "UU",
+  "UU"
+ ],
+ "key": {
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_block",
+  "count": 1
+ }
+}

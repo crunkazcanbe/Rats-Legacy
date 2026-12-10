@@ -136,6 +136,10 @@ public class RatAIDepositInInventory extends EntityAIBase {
             } else {
                 this.entity.getNavigator().tryMoveToXYZ(getMovePos().getX() + 0.5D, getMovePos().getY(), getMovePos().getZ() + 0.5D, 1D);
                 double distance = this.entity.getDistance(this.targetBlock.getX() + 0.5D, this.targetBlock.getY() + 1, this.targetBlock.getZ() + 0.5D);
+                if (te instanceof com.github.alexthe666.rats.server.entity.tile.TileEntityRatQuarry) {
+                    // quarry rats climb out of the pit beside the quarry: deliver from any side within reach
+                    distance = this.entity.getDistance(this.targetBlock.getX() + 0.5D, this.targetBlock.getY() + 0.5D, this.targetBlock.getZ() + 0.5D) < 2.5D ? 1.0D : 3.0D;
+                }
                 if (distance < 2.5 && distance >= 1.86 && canSeeChest() && te instanceof IInventory) {
                     toggleChest((IInventory) te, true);
                 }

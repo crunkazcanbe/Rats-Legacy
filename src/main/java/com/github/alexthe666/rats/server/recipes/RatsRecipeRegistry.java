@@ -29,6 +29,7 @@ public class RatsRecipeRegistry {
         RAT_CHEF_RECIPES.add(new SharedRecipe(new ItemStack(RatsItemRegistry.CHEESE), new ItemStack(RatsItemRegistry.STRING_CHEESE, 4)));
         RAT_CHEF_RECIPES.add(new SharedRecipe(new ItemStack(RatsItemRegistry.CENTIPEDE), new ItemStack(RatsItemRegistry.POTATO_KNISHES)));
         RAT_ARCHEOLOGIST_RECIPES.add(new SharedRecipe(new ItemStack(Items.EMERALD), new ItemStack(RatsItemRegistry.GEM_OF_RATLANTIS)));
+        RAT_ARCHEOLOGIST_RECIPES.add(new SharedRecipe(new ItemStack(net.minecraft.init.Blocks.DISPENSER), new ItemStack(RatsItemRegistry.RATBOT_BARREL)));
         RAT_ARCHEOLOGIST_RECIPES.add(new SharedRecipe(new ItemStack(RatsItemRegistry.RAT_UPGRADE_BASIC), new ItemStack(RatsItemRegistry.RAT_UPGRADE_BASIC_RATLANTEAN)));
         RAT_ARCHEOLOGIST_RECIPES.add(new SharedRecipe(new ItemStack(RatsItemRegistry.PIPER_HAT), new ItemStack(RatsItemRegistry.PIRAT_HAT)));
         RAT_ARCHEOLOGIST_RECIPES.add(new SharedRecipe(new ItemStack(Items.BLAZE_POWDER), new ItemStack(RatsItemRegistry.RATLANTEAN_FLAME)));
@@ -102,11 +103,24 @@ public class RatsRecipeRegistry {
 
         GameRegistry.addSmelting(RatsItemRegistry.RAW_RAT, new ItemStack(RatsItemRegistry.COOKED_RAT), 0.4F);
         GameRegistry.addSmelting(RatsBlockRegistry.MARBLED_CHEESE_RAW, new ItemStack(RatsBlockRegistry.MARBLED_CHEESE), 0.1F);
+        GameRegistry.addSmelting(RatsItemRegistry.RAW_ORATCHALCUM, new ItemStack(RatsItemRegistry.ORATCHALCUM_INGOT), 1.0F);
+        GameRegistry.addSmelting(RatsBlockRegistry.ORATCHALCUM_ORE, new ItemStack(RatsItemRegistry.ORATCHALCUM_INGOT), 1.0F);
+        GameRegistry.addSmelting(RatsBlockRegistry.RATLANTEAN_GEM_ORE, new ItemStack(RatsItemRegistry.GEM_OF_RATLANTIS), 1.0F);
+        GameRegistry.addSmelting(RatsBlockRegistry.PIRAT_LOG, new ItemStack(net.minecraft.init.Items.COAL, 1, 1), 0.15F);
+        net.minecraftforge.oredict.OreDictionary.registerOre("logWood", RatsBlockRegistry.PIRAT_LOG);
+        net.minecraftforge.oredict.OreDictionary.registerOre("plankWood", RatsBlockRegistry.PIRAT_PLANKS);
+        net.minecraftforge.oredict.OreDictionary.registerOre("treeLeaves", RatsBlockRegistry.PIRAT_LEAVES);
+        net.minecraftforge.oredict.OreDictionary.registerOre("treeSapling", RatsBlockRegistry.PIRAT_SAPLING);
+        net.minecraftforge.oredict.OreDictionary.registerOre("ingotOratchalcum", RatsItemRegistry.ORATCHALCUM_INGOT);
+        net.minecraftforge.oredict.OreDictionary.registerOre("nuggetOratchalcum", RatsItemRegistry.ORATCHALCUM_NUGGET);
+        net.minecraftforge.oredict.OreDictionary.registerOre("blockOratchalcum", RatsBlockRegistry.ORATCHALCUM_BLOCK);
+        net.minecraftforge.oredict.OreDictionary.registerOre("oreOratchalcum", RatsBlockRegistry.ORATCHALCUM_ORE);
         GameRegistry.addSmelting(RatsBlockRegistry.MARBLED_CHEESE_BRICK, new ItemStack(RatsBlockRegistry.MARBLED_CHEESE_BRICK_CRACKED), 0.1F);
         GameRegistry.addSmelting(RatsItemRegistry.PLASTIC_WASTE, new ItemStack(RatsItemRegistry.RAW_PLASTIC), 0.5F);
         addBanner("rat", new ItemStack(RatsItemRegistry.RAT_PELT));
         addBanner("cheese", new ItemStack(RatsItemRegistry.CHEESE));
         addBanner("rat_and_crossbones", new ItemStack(RatsItemRegistry.PIRAT_HAT));
+        addBanner("rat_and_sickle", new ItemStack(RatsItemRegistry.MILITARY_HAT));
         RatsItemRegistry.CHEF_TOQUE_ARMOR_MATERIAL.setRepairItem(new ItemStack(Blocks.WOOL));
         RatsItemRegistry.HAT_ARMOR_MATERIAL.setRepairItem(new ItemStack(Items.LEATHER));
         RatsItemRegistry.PIRAT_CUTLASS_MATERIAL.setRepairItem(new ItemStack(Items.IRON_INGOT));

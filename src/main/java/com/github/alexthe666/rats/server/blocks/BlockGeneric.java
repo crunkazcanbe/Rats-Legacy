@@ -39,4 +39,10 @@ public class BlockGeneric extends Block {
         }
     }
 
+
+    /** Chainable harvest level (for registry one-liners). */
+    public BlockGeneric setHarvestLevel2(String tool, int level) {
+        this.setHarvestLevel(tool, level);
+        return this;
+    }
 }

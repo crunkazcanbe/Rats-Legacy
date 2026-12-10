@@ -1,0 +1,16 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "LL",
+  "LL"
+ ],
+ "key": {
+  "L": {
+   "item": "rats:pirat_log"
+  }
+ },
+ "result": {
+  "item": "rats:pirat_wood",
+  "count": 3
+ }
+}

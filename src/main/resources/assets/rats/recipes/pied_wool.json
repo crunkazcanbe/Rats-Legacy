@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "WY",
+  "YW"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:wool",
+   "data": 0
+  },
+  "Y": {
+   "item": "minecraft:wool",
+   "data": 4
+  }
+ },
+ "result": {
+  "item": "rats:pied_wool",
+  "count": 4
+ }
+}

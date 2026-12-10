@@ -1,0 +1,6 @@
+{
+ "parent": "rats:item/ratlantis_bow",
+ "textures": {
+  "layer0": "rats:items/ratlantis_bow_pulling_2"
+ }
+}

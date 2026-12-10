@@ -8,7 +8,7 @@ import net.minecraft.entity.ai.EntityAIBase;
 
 public class BlackDeathAIStrife extends EntityAIBase {
 
-    private final EntityBlackDeath entity;
+    private final net.minecraft.entity.EntityCreature entity;
     private final double moveSpeedAmp;
     private final float maxAttackDistance;
     private int attackCooldown;
@@ -18,7 +18,7 @@ public class BlackDeathAIStrife extends EntityAIBase {
     private boolean strafingBackwards;
     private int strafingTime = -1;
 
-    public BlackDeathAIStrife(EntityBlackDeath mob, double moveSpeedAmpIn, int attackCooldownIn, float maxAttackDistanceIn) {
+    public BlackDeathAIStrife(net.minecraft.entity.EntityCreature mob, double moveSpeedAmpIn, int attackCooldownIn, float maxAttackDistanceIn) {
         this.entity = mob;
         this.moveSpeedAmp = moveSpeedAmpIn;
         this.attackCooldown = attackCooldownIn;
@@ -44,12 +44,12 @@ public class BlackDeathAIStrife extends EntityAIBase {
 
     public void startExecuting() {
         super.startExecuting();
-        ((IRangedAttackMob) this.entity).setSwingingArms(true);
+        if (this.entity instanceof IRangedAttackMob) ((IRangedAttackMob) this.entity).setSwingingArms(true);
     }
 
     public void resetTask() {
         super.resetTask();
-        ((IRangedAttackMob) this.entity).setSwingingArms(false);
+        if (this.entity instanceof IRangedAttackMob) ((IRangedAttackMob) this.entity).setSwingingArms(false);
         this.seeTime = 0;
         this.attackTime = -1;
         this.entity.resetActiveHand();
@@ -113,7 +113,7 @@ public class BlackDeathAIStrife extends EntityAIBase {
                 this.entity.resetActiveHand();
             } else if (flag) {
                 this.entity.resetActiveHand();
-                ((IRangedAttackMob) this.entity).attackEntityWithRangedAttack(entitylivingbase, 0);
+                if (this.entity instanceof IRangedAttackMob) ((IRangedAttackMob) this.entity).attackEntityWithRangedAttack(entitylivingbase, 0);
                 this.attackTime = this.attackCooldown;
             }
         }

@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SSS",
+  "WUW",
+  "CEC"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:wheat_seeds"
+  },
+  "W": {
+   "item": "rats:feathery_wing"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic_mount"
+  },
+  "C": {
+   "item": "minecraft:chicken"
+  },
+  "E": {
+   "item": "minecraft:egg"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_chicken_mount",
+  "count": 1
+ }
+}

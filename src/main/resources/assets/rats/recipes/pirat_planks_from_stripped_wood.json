@@ -1,0 +1,12 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "rats:stripped_pirat_wood"
+  }
+ ],
+ "result": {
+  "item": "rats:pirat_planks",
+  "count": 4
+ }
+}

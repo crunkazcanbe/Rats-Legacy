@@ -21,6 +21,14 @@ public class LayerRatDye implements LayerRenderer<EntityRat> {
         if (dye < 0) {
             return;
         }
+        if (dye > 100 && dye <= 100 + com.github.alexthe666.rats.server.items.ItemRatbowEssence.FLAGS.length) {
+            this.renderer.bindTexture(new ResourceLocation("rats:textures/entity/rat/ratbow/" + com.github.alexthe666.rats.server.items.ItemRatbowEssence.FLAGS[dye - 101] + ".png"));
+            GlStateManager.enableBlend();
+            GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+            this.renderer.getMainModel().render(rat, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
+            GlStateManager.disableBlend();
+            return;
+        }
         float[] rgb;
         if (dye == 100 || "jeb_".equals(rat.getCustomNameTag())) {
             int len = EnumDyeColor.values().length;

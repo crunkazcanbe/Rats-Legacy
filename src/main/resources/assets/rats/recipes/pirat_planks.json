@@ -1,0 +1,12 @@
+{
+ "type": "forge:ore_shapeless",
+ "ingredients": [
+  {
+   "item": "rats:pirat_log"
+  }
+ ],
+ "result": {
+  "item": "rats:pirat_planks",
+  "count": 4
+ }
+}

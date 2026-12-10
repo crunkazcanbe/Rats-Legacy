@@ -23,7 +23,9 @@ public class BiomeRatlantis extends Biome {
     private static final IBlockState JUNGLE_LOG = Blocks.LOG.getDefaultState().withProperty(BlockOldLog.VARIANT, BlockPlanks.EnumType.JUNGLE);
     private static final IBlockState JUNGLE_LEAF = Blocks.LEAVES.getDefaultState().withProperty(BlockOldLeaf.VARIANT, BlockPlanks.EnumType.JUNGLE).withProperty(BlockLeaves.CHECK_DECAY, Boolean.valueOf(false));
     private static final IBlockState OAK_LEAF = Blocks.LEAVES.getDefaultState().withProperty(BlockOldLeaf.VARIANT, BlockPlanks.EnumType.OAK).withProperty(BlockLeaves.CHECK_DECAY, Boolean.valueOf(false));
-    private final WorldGenerator cheeseOre = new WorldGenMinable(RatsBlockRegistry.BLOCK_OF_CHEESE.getDefaultState(), 9);
+    private final WorldGenerator cheeseOre = new WorldGenMinable(RatsBlockRegistry.CHEESE_ORE.getDefaultState(), 9);
+    private final WorldGenerator oratchalcumOre = new WorldGenMinable(RatsBlockRegistry.ORATCHALCUM_ORE.getDefaultState(), 3);
+    private final WorldGenerator gemOre = new WorldGenMinable(RatsBlockRegistry.RATLANTEAN_GEM_ORE.getDefaultState(), 4);
     private final WorldGenerator cheeseMarbleOre = new WorldGenMinable(RatsBlockRegistry.MARBLED_CHEESE_RAW.getDefaultState(), 25);
 
 
@@ -37,6 +39,8 @@ public class BiomeRatlantis extends Biome {
         this.spawnableCreatureList.add(new Biome.SpawnListEntry(EntityParrot.class, 60, 1, 2));
         this.spawnableMonsterList.add(new Biome.SpawnListEntry(EntityFeralRatlantean.class, 70, 1, 3));
         this.spawnableMonsterList.add(new Biome.SpawnListEntry(EntityPirat.class, 20, 1, 1));
+        this.spawnableMonsterList.add(new Biome.SpawnListEntry(com.github.alexthe666.rats.server.entity.EntityGhostPirat.class, 25, 1, 2));
+        this.spawnableMonsterList.add(new Biome.SpawnListEntry(com.github.alexthe666.rats.server.entity.EntityRatlanteanRatbot.class, 12, 1, 2));
         this.spawnableMonsterList.add(new Biome.SpawnListEntry(EntityRatlanteanSpirit.class, 50, 1, 3));
         this.spawnableWaterCreatureList.add(new Biome.SpawnListEntry(com.github.alexthe666.rats.server.entity.EntityRatfish.class, 45, 4, 8));
         addFlower(RatsBlockRegistry.RATGLOVE_FLOWER.getDefaultState(), 30);
@@ -87,6 +91,11 @@ public class BiomeRatlantis extends Biome {
             int l1 = rand.nextInt(100);
             int i2 = rand.nextInt(16);
             this.cheeseOre.generate(worldIn, rand, pos.add(k1, l1, i2));
+        }
+        // Rats 1.20 ores: oratchalcum (size 3, 2/chunk, y 0-25) and ratlantean gem (size 4, 2/chunk, y 0-32)
+        for (int n = 0; n < 2; ++n) {
+            this.oratchalcumOre.generate(worldIn, rand, pos.add(rand.nextInt(16) + 8, rand.nextInt(26), rand.nextInt(16) + 8));
+            this.gemOre.generate(worldIn, rand, pos.add(rand.nextInt(16) + 8, rand.nextInt(33), rand.nextInt(16) + 8));
         }
     }
 

@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "I  ",
+  "IBC",
+  "SSS"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "B": {
+   "type": "forge:ore_dict",
+   "ore": "blockIron"
+  },
+  "C": {
+   "item": "rats:charged_ratbot_barrel"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ },
+ "result": {
+  "item": "rats:rattling_gun",
+  "count": 1
+ }
+}

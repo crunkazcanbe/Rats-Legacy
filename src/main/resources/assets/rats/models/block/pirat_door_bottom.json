@@ -1,0 +1,7 @@
+{
+ "parent": "block/door_bottom",
+ "textures": {
+  "bottom": "rats:blocks/pirat_door_bottom",
+  "top": "rats:blocks/pirat_door_top"
+ }
+}

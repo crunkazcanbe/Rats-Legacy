@@ -1,0 +1,6 @@
+{
+ "parent": "block/cube_all",
+ "textures": {
+  "all": "rats:blocks/ratlantean_gem_ore"
+ }
+}

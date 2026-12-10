@@ -87,6 +87,11 @@ public class ClientProxy extends CommonProxy {
             ModelLoader.setCustomModelResourceLocation(RatsItemRegistry.RAT_IGLOOS[i], 0, new ModelResourceLocation("rats:rat_igloo", "inventory"));
             ModelLoader.setCustomModelResourceLocation(RatsItemRegistry.RAT_HAMMOCKS[i], 0, new ModelResourceLocation("rats:rat_hammock", "inventory"));
         }
+        ModelLoader.setCustomStateMapper(RatsBlockRegistry.PIRAT_LEAVES, (new StateMap.Builder()).ignore(net.minecraft.block.BlockLeaves.CHECK_DECAY, net.minecraft.block.BlockLeaves.DECAYABLE).build());
+        ModelLoader.setCustomStateMapper(RatsBlockRegistry.PIRAT_SAPLING, (new StateMap.Builder()).ignore(com.github.alexthe666.rats.server.blocks.BlockPiratWood.Sapling.STAGE).build());
+        ModelLoader.setCustomStateMapper(RatsBlockRegistry.PIRAT_DOOR, (new StateMap.Builder()).ignore(net.minecraft.block.BlockDoor.POWERED).build());
+        ModelLoader.setCustomStateMapper(RatsBlockRegistry.PIRAT_FENCE_GATE, (new StateMap.Builder()).ignore(net.minecraft.block.BlockFenceGate.POWERED).build());
+        ModelLoader.setCustomStateMapper(RatsBlockRegistry.TRASH_CAN, (new StateMap.Builder()).ignore(com.github.alexthe666.rats.server.blocks.BlockTrashCan.FACING, com.github.alexthe666.rats.server.blocks.BlockTrashCan.OPEN, com.github.alexthe666.rats.server.blocks.BlockTrashCan.LEVEL).build());
         ModelLoader.setCustomMeshDefinition(RatsItemRegistry.RAT_NUGGET_ORE, stack -> RAT_NUGGET_MODEL);
         ModelBakery.registerItemVariants(RatsItemRegistry.RAT_NUGGET_ORE, RAT_NUGGET_MODEL);
         try {
@@ -151,6 +156,22 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityPiratBoat.class, new RenderPiratBoat());
         RenderingRegistry.registerEntityRenderingHandler(EntityCheeseCannonball.class, new RenderSnowball<EntityCheeseCannonball>(Minecraft.getMinecraft().getRenderManager(), RatsItemRegistry.CHEESE_CANNONBALL, Minecraft.getMinecraft().getRenderItem()));
         RenderingRegistry.registerEntityRenderingHandler(EntityPirat.class, new RenderPirat());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityGhostPirat.class, new RenderLegacyBosses.GhostPirat());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityDutchrat.class, new RenderLegacyBosses.Dutchrat());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityDutchratSword.class, new RenderLegacyBosses.DutchratSword());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatBaron.class, new RenderLegacyBosses.RatBaron());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatBaronPlane.class, new RenderLegacyBosses.BaronPlane());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRattlingGunBullet.class, new RenderLegacyBosses.Bullet());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatProtector.class, new RenderLegacyBosses.Protector());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatChickenMount.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.ChickenMount());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatGolemMount.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.GolemMount());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatBeastMount.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.BeastMount());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatAutomatonMount.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.AutomatonMount());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatBiplaneMount.class, new RenderLegacyBosses.BaronPlane());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRatlanteanRatbot.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.Ratbot());
+        RenderingRegistry.registerEntityRenderingHandler(com.github.alexthe666.rats.server.entity.EntityRattlingGun.class, new com.github.alexthe666.rats.client.render.entity.RenderRatsPass3.RattlingGun());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.github.alexthe666.rats.server.entity.tile.TileEntityTrashCan.class, new com.github.alexthe666.rats.client.render.tile.RenderLegacyTiles.TrashCan());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.github.alexthe666.rats.server.entity.tile.TileEntityDutchratBell.class, new com.github.alexthe666.rats.client.render.tile.RenderLegacyTiles.DutchratBell());
         RenderingRegistry.registerEntityRenderingHandler(EntityPlagueDoctor.class, new RenderPlagueDoctor());
         RenderingRegistry.registerEntityRenderingHandler(EntityPurifyingLiquid.class, new RenderPotion(Minecraft.getMinecraft().getRenderManager(), Minecraft.getMinecraft().getRenderItem()));
         RenderingRegistry.registerEntityRenderingHandler(EntityBlackDeath.class, new RenderBlackDeath());
@@ -171,6 +192,7 @@ public class ClientProxy extends CommonProxy {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityUpgradeSeparator.class, new RenderUpgradeSeparator());
         Item.getItemFromBlock(RatsBlockRegistry.RAT_HOLE).setTileEntityItemStackRenderer(TEISR);
         Item.getItemFromBlock(RatsBlockRegistry.RAT_TRAP).setTileEntityItemStackRenderer(TEISR);
+        Item.getItemFromBlock(RatsBlockRegistry.TRASH_CAN).setTileEntityItemStackRenderer(TEISR);
         Item.getItemFromBlock(RatsBlockRegistry.AUTO_CURDLER).setTileEntityItemStackRenderer(TEISR);
         Item.getItemFromBlock(RatsBlockRegistry.RATLANTIS_PORTAL).setTileEntityItemStackRenderer(TEISR);
         Minecraft.getMinecraft().getBlockColors().registerBlockColorHandler(new IBlockColor() {
@@ -325,6 +347,8 @@ public class ClientProxy extends CommonProxy {
         return Minecraft.getMinecraft().currentScreen == null || !(Minecraft.getMinecraft().currentScreen instanceof GuiRat) && !(Minecraft.getMinecraft().currentScreen instanceof GuiCheeseStaff);
     }
 
+    private static final ModelBiped RATLANTIS_ARMOR = new ModelRatlantisArmor(1.0F);
+    private static final ModelBiped RATLANTIS_ARMOR_LEGS = new ModelRatlantisArmor(0.5F);
     private static final List<ModelBiped> ratsHatModels = new ArrayList<>(9);
     static {
         ratsHatModels.add(new ModelChefToque(1.0F));
@@ -339,10 +363,16 @@ public class ClientProxy extends CommonProxy {
         ratsHatModels.add(new ModelHaloHat(1.0F));
         ratsHatModels.add(new ModelPartyHat(1.0F));
         ratsHatModels.add(new ModelRatKingCrown(1.0F));
+        ratsHatModels.add(new ModelLegacyHats.GhostPiratHat());
+        ratsHatModels.add(new ModelLegacyHats.AviatorHat());
+        ratsHatModels.add(new ModelLegacyHats.ExterminatorHat());
+        ratsHatModels.add(new ModelLegacyHats.MilitaryHat());
     }
 
     @SideOnly(Side.CLIENT)
     public Object getArmorModel(int index) {
+        if (index == 100) return RATLANTIS_ARMOR;
+        if (index == 101) return RATLANTIS_ARMOR_LEGS;
         return ratsHatModels.get(index);
     }
 
@@ -406,6 +436,9 @@ public class ClientProxy extends CommonProxy {
         }
         if (name.equals("black_death")) {
             Minecraft.getMinecraft().effectRenderer.addEffect(new ParticleBlackDeath(world, x, y, z, (float) motX, (float) motY, (float) motZ));
+        }
+        if (name.equals("dutchrat_smoke")) {
+            Minecraft.getMinecraft().effectRenderer.addEffect(new com.github.alexthe666.rats.client.particle.ParticleDutchratSmoke(world, x, y, z, motX));
         }
         if (name.equals("fly")) {
             Minecraft.getMinecraft().effectRenderer.addEffect(new ParticleFly(world, x, y, z, 0, 0, 0));

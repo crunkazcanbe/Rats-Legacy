@@ -1,0 +1,24 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "BDB",
+  "BCB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "item": "rats:block_of_blue_cheese"
+  },
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "gemDiamond"
+  },
+  "C": {
+   "item": "minecraft:crafting_table"
+  }
+ },
+ "result": {
+  "item": "rats:rat_quarry",
+  "count": 1
+ }
+}

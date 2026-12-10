@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "LSL",
+  "FUF",
+  "LEL"
+ ],
+ "key": {
+  "L": {
+   "item": "rats:plague_leech"
+  },
+  "S": {
+   "item": "rats:rat_skull"
+  },
+  "F": {
+   "item": "rats:filth"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic_mount"
+  },
+  "E": {
+   "item": "rats:plague_essence"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_beast_mount",
+  "count": 1
+ }
+}

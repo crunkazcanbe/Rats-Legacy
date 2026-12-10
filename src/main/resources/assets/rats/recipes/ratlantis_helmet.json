@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "IBI",
+  "IAI",
+  "III"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:diamond_helmet"
+  },
+  "B": {
+   "item": "rats:psionic_rat_brain"
+  },
+  "I": {
+   "item": "rats:oratchalcum_ingot"
+  }
+ },
+ "result": {
+  "item": "rats:ratlantis_helmet",
+  "count": 1
+ }
+}

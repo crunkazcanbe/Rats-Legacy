@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "RRR",
+  "RBR",
+  "RRR"
+ ],
+ "key": {
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "blockRedstone"
+  },
+  "B": {
+   "item": "rats:ratbot_barrel"
+  }
+ },
+ "result": {
+  "item": "rats:charged_ratbot_barrel",
+  "count": 1
+ }
+}

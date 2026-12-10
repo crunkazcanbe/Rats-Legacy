@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "RBR",
+  "BUB",
+  "RBR"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:rotten_flesh"
+  },
+  "B": {
+   "item": "minecraft:bone"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_mob_filter",
+  "count": 1
+ }
+}

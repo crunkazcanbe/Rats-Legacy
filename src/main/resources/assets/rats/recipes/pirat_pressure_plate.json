@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PP"
+ ],
+ "key": {
+  "P": {
+   "item": "rats:pirat_planks"
+  }
+ },
+ "result": {
+  "item": "rats:pirat_pressure_plate",
+  "count": 1
+ }
+}

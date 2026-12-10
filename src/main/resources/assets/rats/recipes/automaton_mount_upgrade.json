@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "HSH",
+  "CUC",
+  "ACA"
+ ],
+ "key": {
+  "H": {
+   "item": "rats:marbled_cheese_rat_head"
+  },
+  "S": {
+   "item": "rats:ancient_sawblade"
+  },
+  "C": {
+   "item": "rats:marbled_cheese_golem_core"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic_mount"
+  },
+  "A": {
+   "item": "rats:arcane_technology"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_automaton_mount",
+  "count": 1
+ }
+}

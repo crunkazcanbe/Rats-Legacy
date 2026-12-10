@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "SPS",
+  "SPS"
+ ],
+ "key": {
+  "P": {
+   "item": "rats:pirat_planks"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ },
+ "result": {
+  "item": "rats:pirat_fence_gate",
+  "count": 1
+ }
+}

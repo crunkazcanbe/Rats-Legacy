@@ -233,7 +233,7 @@ public class LayerRatHeldItem implements LayerRenderer<EntityRat> {
             minecraft.getItemRenderer().renderItem(entity, FISHING_ROD_STACK, ItemCameraTransforms.TransformType.GROUND);
             GlStateManager.popMatrix();
         }
-        if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FLIGHT)) {
+        if (entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_FLIGHT) || entity.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_BEE)) {
             GlStateManager.pushMatrix();
             Minecraft minecraft = Minecraft.getMinecraft();
             float wingAngle = entity.onGround ? 0 : MathHelper.sin(ageInTicks) * 30;

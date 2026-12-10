@@ -1,0 +1,7 @@
+{
+ "parent": "block/cube_column",
+ "textures": {
+  "end": "rats:blocks/pirat_log_top",
+  "side": "rats:blocks/pirat_log"
+ }
+}

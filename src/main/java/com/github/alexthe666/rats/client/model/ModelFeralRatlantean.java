@@ -237,7 +237,7 @@ public class ModelFeralRatlantean extends AdvancedModelBase {
 
     public void animate(IAnimatedEntity entity, float f, float f1, float f2, float f3, float f4, float f5) {
         this.resetToDefaultPose();
-        setRotationAngles(f, f1, f2, f3, f4, f5, (EntityFeralRatlantean) entity);
+        setRotationAngles(f, f1, f2, f3, f4, f5, (Entity) entity);
         animator.update(entity);
         animator.setAnimation(EntityFeralRatlantean.ANIMATION_BITE);
         animator.startKeyframe(5);
@@ -412,7 +412,7 @@ public class ModelFeralRatlantean extends AdvancedModelBase {
         animator.rotate(renderer, (float) Math.toRadians(degX) - renderer.defaultRotationX, (float) Math.toRadians(degY) - renderer.defaultRotationY, (float) Math.toRadians(degZ) - renderer.defaultRotationZ);
     }
 
-    public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, EntityFeralRatlantean rat) {
+    public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, Entity rat) {
         float idleSpeed = 0.3F;
         float idleDegree = 0.1F;
         float walkSpeed = 0.4F;

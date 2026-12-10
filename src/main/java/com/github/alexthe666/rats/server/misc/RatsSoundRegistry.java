@@ -16,6 +16,20 @@ public class RatsSoundRegistry {
     public static final SoundEvent RAT_IDLE = createSoundEvent("rat_idle");
 
     public static final SoundEvent RAT_WHISTLE = createSoundEvent("rat_whistle");
+    public static final SoundEvent DUTCHRAT_IDLE = createSoundEvent("dutchrat_idle");
+    public static final SoundEvent DUTCHRAT_HURT = createSoundEvent("dutchrat_hurt");
+    public static final SoundEvent DUTCHRAT_DIE = createSoundEvent("dutchrat_die");
+    public static final SoundEvent DUTCHRAT_LAUGH = createSoundEvent("dutchrat_laugh");
+    public static final SoundEvent DUTCHRAT_BELL = createSoundEvent("dutchrat_bell");
+    public static final SoundEvent AIR_RAID_SIREN = createSoundEvent("air_raid_siren");
+    public static final SoundEvent BIPLANE_LOOP = createSoundEvent("biplane_loop");
+    public static final SoundEvent BIPLANE_SHOOT = createSoundEvent("biplane_shoot");
+    public static final SoundEvent BIPLANE_HURT = createSoundEvent("biplane_hurt");
+    public static final SoundEvent BIPLANE_DEATH = createSoundEvent("biplane_death");
+    public static final SoundEvent RATBOT_IDLE = createSoundEvent("ratbot_idle");
+    public static final SoundEvent TRASH_CAN_OPEN = createSoundEvent("trash_can_open");
+    public static final SoundEvent TRASH_CAN_FILL = createSoundEvent("trash_can_fill");
+    public static final SoundEvent TRASH_CAN_EMPTY = createSoundEvent("trash_can_empty");
     @GameRegistry.ObjectHolder("rat_hurt")
     public static final SoundEvent RAT_HURT = createSoundEvent("rat_hurt");
     @GameRegistry.ObjectHolder("rat_die")

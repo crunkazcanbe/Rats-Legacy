@@ -1,0 +1,35 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    "SFS",
+    "FUF",
+    "SFS"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:red_flower",
+      "data": 32767
+    },
+    "S": [
+      {
+        "item": "minecraft:wheat_seeds"
+      },
+      {
+        "item": "minecraft:pumpkin_seeds"
+      },
+      {
+        "item": "minecraft:melon_seeds"
+      },
+      {
+        "item": "minecraft:beetroot_seeds"
+      }
+    ],
+    "U": {
+      "item": "rats:rat_upgrade_basic"
+    }
+  },
+  "result": {
+    "item": "rats:rat_upgrade_gardener",
+    "count": 1
+  }
+}

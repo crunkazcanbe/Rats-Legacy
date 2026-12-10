@@ -1,0 +1,16 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "item": "rats:marbled_cheese_brick_mossy"
+  }
+ },
+ "result": {
+  "item": "rats:marbled_cheese_brick_mossy_slab",
+  "count": 6,
+  "data": 0
+ }
+}

@@ -90,6 +90,9 @@ public class CommonProxy {
         try {
             for (Field f : RatsBlockRegistry.class.getDeclaredFields()) {
                 Object obj = f.get(null);
+                if (obj instanceof net.minecraft.block.BlockDoor) {
+                    continue;
+                }
                 if (obj instanceof Block) {
                     ItemBlock itemBlock = new ItemBlock((Block) obj);
                     if (obj instanceof BlockGenericSlab) {
@@ -170,6 +173,20 @@ public class CommonProxy {
         registerUnspawnable(EntityEntryBuilder.<EntityRatShot>create(), event, EntityRatShot.class, "rat_shot", 26);
         registerSpawnable(EntityEntryBuilder.<EntityRatfish>create(), event, EntityRatfish.class, "ratfish", 27, 0X30333E, 0X3F8FB3);
         registerSpawnable(EntityEntryBuilder.<EntityDemonRat>create(), event, EntityDemonRat.class, "demon_rat", 28, 0X6C191F, 0XFCD500);
+        registerSpawnable(EntityEntryBuilder.<EntityGhostPirat>create(), event, EntityGhostPirat.class, "ghost_pirat", 29, 0X30333E, 0X6EF09A);
+        registerSpawnable(EntityEntryBuilder.<EntityDutchrat>create(), event, EntityDutchrat.class, "dutchrat", 30, 0X3B4A36, 0X7CF28E);
+        registerUnspawnable(EntityEntryBuilder.<EntityDutchratSword>create(), event, EntityDutchratSword.class, "dutchrat_sword", 31);
+        registerSpawnable(EntityEntryBuilder.<EntityRatBaron>create(), event, EntityRatBaron.class, "rat_baron", 32, 0X30333E, 0XB82B2B);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatBaronPlane>create(), event, EntityRatBaronPlane.class, "rat_baron_plane", 33);
+        registerUnspawnable(EntityEntryBuilder.<EntityRattlingGunBullet>create(), event, EntityRattlingGunBullet.class, "rattling_gun_bullet", 34);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatProtector>create(), event, EntityRatProtector.class, "rat_protector", 35);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatChickenMount>create(), event, EntityRatChickenMount.class, "rat_mount_chicken", 36);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatGolemMount>create(), event, EntityRatGolemMount.class, "rat_mount_golem", 37);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatBeastMount>create(), event, EntityRatBeastMount.class, "rat_mount_beast", 38);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatAutomatonMount>create(), event, EntityRatAutomatonMount.class, "rat_mount_automaton", 39);
+        registerUnspawnable(EntityEntryBuilder.<EntityRatBiplaneMount>create(), event, EntityRatBiplaneMount.class, "rat_mount_biplane", 40);
+        registerSpawnable(EntityEntryBuilder.<EntityRatlanteanRatbot>create(), event, EntityRatlanteanRatbot.class, "ratlantean_ratbot", 41, 0XA3A3A3, 0XFF0000);
+        registerUnspawnable(EntityEntryBuilder.<EntityRattlingGun>create(), event, EntityRattlingGun.class, "rattling_gun", 42);
         net.minecraftforge.fml.common.registry.EntityRegistry.addSpawn(EntityDemonRat.class, 8, 1, 3, net.minecraft.entity.EnumCreatureType.MONSTER, net.minecraft.init.Biomes.HELL);
         EntitySpawnPlacementRegistry.setPlacementType(EntityPirat.class, EntityLiving.SpawnPlacementType.IN_WATER);
     }

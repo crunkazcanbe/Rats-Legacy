@@ -1,0 +1,29 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "HEC",
+  "EUE",
+  "MEM"
+ ],
+ "key": {
+  "C": {
+   "item": "rats:ghost_pirat_cutlass"
+  },
+  "E": {
+   "item": "rats:ghost_pirat_ectoplasm"
+  },
+  "H": {
+   "item": "rats:ghost_pirat_hat"
+  },
+  "M": {
+   "item": "minecraft:ghast_tear"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic_ratlantean"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_ethereal",
+  "count": 1
+ }
+}

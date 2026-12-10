@@ -1,0 +1,17 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "III",
+  "III",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "item": "rats:oratchalcum_ingot"
+  }
+ },
+ "result": {
+  "item": "rats:oratchalcum_block",
+  "count": 1
+ }
+}

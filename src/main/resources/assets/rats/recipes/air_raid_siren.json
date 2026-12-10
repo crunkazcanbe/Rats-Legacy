@@ -1,0 +1,24 @@
+{
+  "type": "forge:ore_shaped",
+  "pattern": [
+    " S ",
+    "BIB",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "type": "forge:ore_dict",
+      "ore": "stickWood"
+    },
+    "B": {
+      "item": "rats:ratbot_barrel"
+    },
+    "I": {
+      "item": "rats:oratchalcum_ingot"
+    }
+  },
+  "result": {
+    "item": "rats:air_raid_siren",
+    "count": 1
+  }
+}

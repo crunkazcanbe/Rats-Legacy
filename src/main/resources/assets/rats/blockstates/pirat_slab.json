@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "inventory": {
+   "model": "rats:pirat_slab"
+  },
+  "half=bottom": {
+   "model": "rats:pirat_slab"
+  },
+  "half=top": {
+   "model": "rats:pirat_slab_upper"
+  }
+ }
+}

@@ -113,6 +113,7 @@ public class RatsMod {
         PROXY.preInit();
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
         MinecraftForge.EVENT_BUS.register(new com.github.alexthe666.rats.server.entity.RatLegacyUpgrades());
+        MinecraftForge.EVENT_BUS.register(new com.github.alexthe666.rats.server.events.RatsLegacyEvents());
         logger = event.getModLog();
         RatsAdvancementRegistry.INSTANCE.init();
         RatsRecipeRegistry.preRegister();

@@ -1,0 +1,25 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " N ",
+  "III",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:cauldron"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "N": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetIron"
+  }
+ },
+ "result": {
+  "item": "rats:trash_can",
+  "count": 1
+ }
+}

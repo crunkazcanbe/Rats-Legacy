@@ -126,8 +126,8 @@ public class ModelMarbledCheeseGolem extends AdvancedModelBase {
 
     public void animate(IAnimatedEntity entity, float f, float f1, float f2, float f3, float f4, float f5) {
         this.resetToDefaultPose();
-        EntityMarbleCheeseGolem golem = (EntityMarbleCheeseGolem) entity;
-        setRotationAngles(f, f1, f2, f3, f4, f5, (EntityMarbleCheeseGolem) entity);
+
+        setRotationAngles(f, f1, f2, f3, f4, f5, (Entity) entity);
         animator.update(entity);
         animator.setAnimation(EntityMarbleCheeseGolem.ANIMATION_MELEE);
         animator.startKeyframe(5);
@@ -152,7 +152,7 @@ public class ModelMarbledCheeseGolem extends AdvancedModelBase {
         animator.endKeyframe();
     }
 
-    public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, EntityMarbleCheeseGolem rat) {
+    public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, Entity rat) {
         this.blade.rotateAngleX = (float) Math.toRadians(MathHelper.wrapDegrees(f2 * 50));
         float idleSpeed = 0.3F;
         float idleDegree = 0.7F;

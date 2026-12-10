@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "LLL",
+  "FEF",
+  "FGF"
+ ],
+ "key": {
+  "E": {
+   "item": "rats:ghost_pirat_ectoplasm"
+  },
+  "F": {
+   "item": "rats:pirat_fence"
+  },
+  "G": {
+   "item": "rats:gem_of_ratlantis"
+  },
+  "L": {
+   "item": "rats:pirat_log"
+  }
+ },
+ "result": {
+  "item": "rats:dutchrat_bell",
+  "count": 1
+ }
+}

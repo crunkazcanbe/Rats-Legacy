@@ -1,0 +1,68 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "rats:items/ratbow_essence"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "flag": 0.015
+   },
+   "model": "rats:item/ratbow_essence_agender"
+  },
+  {
+   "predicate": {
+    "flag": 0.025
+   },
+   "model": "rats:item/ratbow_essence_aro"
+  },
+  {
+   "predicate": {
+    "flag": 0.035
+   },
+   "model": "rats:item/ratbow_essence_ace"
+  },
+  {
+   "predicate": {
+    "flag": 0.045
+   },
+   "model": "rats:item/ratbow_essence_bi"
+  },
+  {
+   "predicate": {
+    "flag": 0.055
+   },
+   "model": "rats:item/ratbow_essence_gay"
+  },
+  {
+   "predicate": {
+    "flag": 0.065
+   },
+   "model": "rats:item/ratbow_essence_genderfluid"
+  },
+  {
+   "predicate": {
+    "flag": 0.075
+   },
+   "model": "rats:item/ratbow_essence_enby"
+  },
+  {
+   "predicate": {
+    "flag": 0.085
+   },
+   "model": "rats:item/ratbow_essence_lesbian"
+  },
+  {
+   "predicate": {
+    "flag": 0.095
+   },
+   "model": "rats:item/ratbow_essence_pan"
+  },
+  {
+   "predicate": {
+    "flag": 0.105
+   },
+   "model": "rats:item/ratbow_essence_trans"
+  }
+ ]
+}

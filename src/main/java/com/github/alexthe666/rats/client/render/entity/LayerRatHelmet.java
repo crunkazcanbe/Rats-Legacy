@@ -123,6 +123,20 @@ public class LayerRatHelmet extends LayerArmorBase<ModelBiped> {
                     GlStateManager.rotate(-10, 1, 0, 0);
                     GlStateManager.translate(0, 0.2, -0.1);
                 }
+                if (itemstack.getItem() == RatsItemRegistry.GHOST_PIRAT_HAT || itemstack.getItem() == RatsItemRegistry.MILITARY_HAT) {
+                    GlStateManager.rotate(-5, 1, 0, 0);
+                    GlStateManager.translate(0, 0.3, 0);
+                    GlStateManager.scale(1.425F, 1.425F, 1.425F);
+                }
+                if (itemstack.getItem() == RatsItemRegistry.AVIATOR_HAT) {
+                    GlStateManager.translate(0, 0.32, 0.01F);
+                    GlStateManager.scale(1.25F, 1.25F, 1.25F);
+                }
+                if (itemstack.getItem() == RatsItemRegistry.EXTERMINATOR_HAT) {
+                    GlStateManager.rotate(-5, 1, 0, 0);
+                    GlStateManager.translate(0, 0.4, 0);
+                    GlStateManager.scale(1.425F, 1.425F, 1.425F);
+                }
                 if (itemstack.getItem() == RatsItemRegistry.PIRAT_HAT) {
                     GlStateManager.rotate(-5, 1, 0, 0);
                     GlStateManager.translate(0, 0.3, 0);

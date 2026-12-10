@@ -171,6 +171,7 @@ public class ChunkProviderRatlantis implements IChunkGenerator {
     }
 
     private void addStructures(World world, Random rand, BlockPos blockpos) {
+        com.github.alexthe666.rats.server.world.gen.WorldGenLegacyStructures.generate(world, rand, blockpos.getX() >> 4, blockpos.getZ() >> 4);
         if (rand.nextInt(4) == 0 && world.getBlockState(world.getHeight(blockpos).down()).isOpaqueCube()) {
             new WorldGenRatRuin(EnumFacing.HORIZONTALS[rand.nextInt(EnumFacing.HORIZONTALS.length - 1)]).generate(world, rand, blockpos);
         }

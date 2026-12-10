@@ -49,9 +49,19 @@ public class RatLegacyUpgrades {
             }
             return;
         }
+        if (rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_ETHEREAL)) {
+            rat.noClip = true;
+            rat.setNoGravity(true);
+            rat.fallDistance = 0;
+        } else if (rat.noClip && !rat.isRiding()) {
+            rat.noClip = false;
+            rat.setNoGravity(false);
+        }
         if (world.isRemote || !rat.isTamed()) {
             return;
         }
+        RatExtraUpgrades.tick(rat);
+        EntityRatMountBase.tickRat(rat);
         if (rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_REMEDY) && rat.ticksExisted % 60 == 0 && rat.getHealth() < rat.getMaxHealth()) {
             rat.heal(1.0F);
         }
@@ -153,14 +163,45 @@ public class RatLegacyUpgrades {
         }
     }
 
+    /** Mob Filter upgrade (Rats 1.20): whitelist = only listed mobs, blacklist = never listed mobs. */
+    public static boolean passesMobFilter(EntityRat rat, net.minecraft.entity.Entity target) {
+        ItemStack f = rat.getUpgrade(RatsItemRegistry.RAT_UPGRADE_MOB_FILTER);
+        if (f.isEmpty() || target == null) return true;
+        net.minecraft.util.ResourceLocation id = net.minecraft.entity.EntityList.getKey(target);
+        boolean listed = id != null && com.github.alexthe666.rats.server.items.ItemMobFilter.getMobs(f).contains(id.toString());
+        return com.github.alexthe666.rats.server.items.ItemMobFilter.isWhitelist(f) == listed;
+    }
+
     @SubscribeEvent
     public void onSetTarget(LivingSetAttackTargetEvent event) {
+        if (event.getTarget() instanceof EntityRat && event.getEntityLiving() instanceof net.minecraft.entity.monster.EntityPigZombie
+                && ((EntityRat) event.getTarget()).hasUpgrade(RatsItemRegistry.RAT_UPGRADE_IDOL)) {
+            ((EntityLiving) event.getEntityLiving()).setAttackTarget(null);
+        }
         if (event.getTarget() instanceof EntityRat && event.getEntityLiving() instanceof IMob && event.getEntityLiving() instanceof EntityLiving) {
             EntityRat rat = (EntityRat) event.getTarget();
             if (rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_UNDEAD) || rat.getRespawnCountdown() > 0) {
                 ((EntityLiving) event.getEntityLiving()).setAttackTarget(null);
             }
         }
+    }
+
+    /** Pot a Ghost Pirat sapling: vanilla 1.12 flower pots refuse modded plants. */
+    @SubscribeEvent
+    public void onPot(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        World w = event.getWorld();
+        BlockPos pos = event.getPos();
+        net.minecraft.item.ItemStack held = event.getItemStack();
+        if (held.getItem() != net.minecraft.item.Item.getItemFromBlock(com.github.alexthe666.rats.server.blocks.RatsBlockRegistry.PIRAT_SAPLING)) return;
+        if (w.getBlockState(pos).getBlock() != net.minecraft.init.Blocks.FLOWER_POT) return;
+        net.minecraft.tileentity.TileEntity te = w.getTileEntity(pos);
+        if (te instanceof net.minecraft.tileentity.TileEntityFlowerPot && !((net.minecraft.tileentity.TileEntityFlowerPot) te).getFlowerItemStack().isEmpty()) return;
+        if (!w.isRemote) {
+            w.setBlockState(pos, com.github.alexthe666.rats.server.blocks.RatsBlockRegistry.POTTED_PIRAT_SAPLING.getDefaultState());
+            if (!event.getEntityPlayer().capabilities.isCreativeMode) held.shrink(1);
+        }
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.util.EnumActionResult.SUCCESS);
     }
 
     @SubscribeEvent
@@ -172,6 +213,15 @@ public class RatLegacyUpgrades {
         }
         if (event.getEntityLiving() instanceof EntityRat) {
             EntityRat rat = (EntityRat) event.getEntityLiving();
+            if (event.getSource() == net.minecraft.util.DamageSource.IN_WALL && rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_ETHEREAL)) {
+                event.setCanceled(true);
+                return;
+            }
+            net.minecraft.util.DamageSource src = event.getSource();
+            if (rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_QUARRY) && (src == net.minecraft.util.DamageSource.IN_WALL || src == net.minecraft.util.DamageSource.DROWN || src == net.minecraft.util.DamageSource.FALL)) {
+                event.setCanceled(true);
+                return;
+            }
             if (rat.getRespawnCountdown() > 0 || (event.getSource().isFireDamage() && rat.hasUpgrade(RatsItemRegistry.RAT_UPGRADE_DEMON))) {
                 event.setCanceled(true);
             }

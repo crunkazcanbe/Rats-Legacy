@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "OGO",
+  "GSG",
+  "OGO"
+ ],
+ "key": {
+  "O": {
+   "item": "rats:oratchalcum_nugget"
+  },
+  "G": {
+   "item": "rats:gem_of_ratlantis"
+  },
+  "S": {
+   "item": "rats:golden_rat_skull"
+  }
+ },
+ "result": {
+  "item": "rats:ratlantis_rat_skull",
+  "count": 1
+ }
+}

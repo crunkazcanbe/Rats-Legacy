@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "normal": {
+   "model": "rats:pirat_sapling"
+  },
+  "inventory": {
+   "model": "rats:pirat_sapling"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CC",
+  "CC"
+ ],
+ "key": {
+  "C": {
+   "item": "rats:blue_cheese"
+  }
+ },
+ "result": {
+  "item": "rats:block_of_blue_cheese",
+  "count": 1
+ }
+}

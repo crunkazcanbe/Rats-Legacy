@@ -1,0 +1,33 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "ODO",
+  "IUI",
+  "OGO"
+ ],
+ "key": {
+  "O": {
+   "type": "forge:ore_dict",
+   "ore": "oreIron"
+  },
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "gemDiamond"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotGold"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_miner"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_miner_ore",
+  "count": 1
+ }
+}

@@ -6,6 +6,8 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.Item;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import com.github.alexthe666.rats.server.blocks.RatsBlockRegistry;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.common.util.EnumHelper;
@@ -18,6 +20,7 @@ public class RatsItemRegistry {
     public static ItemArmor.ArmorMaterial PLAGUE_MASK_MATERIAL = EnumHelper.addArmorMaterial("PlagueMask", "rats:plague_mask", 100, new int[]{3, 1, 1, 1}, 100, SoundEvents.ITEM_ARMOR_EQUIP_LEATHER, 1);
     public static Item.ToolMaterial PIRAT_CUTLASS_MATERIAL = EnumHelper.addToolMaterial("PiratCutlass", 2, 300, 5.0F, 6.5F, 30);
     public static Item.ToolMaterial BAGHNAKHS_MATERIAL = EnumHelper.addToolMaterial("BaghHakhs", 1, 500, 2.0F, 3.5F, 15);
+    public static Item.ToolMaterial GHOST_CUTLASS_MATERIAL = EnumHelper.addToolMaterial("GhostPiratCutlass", 3, 1200, 6.0F, 8.0F, 30);
     public static Item.ToolMaterial PLAGUE_SCYTHE_MATERIAL = EnumHelper.addToolMaterial("PlagueScythe", 2, 1500, 5.0F, 12F, 30);
 
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":cheese")
@@ -181,6 +184,105 @@ public class RatsItemRegistry {
 
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_wheel")
     public static Item RAT_WHEEL = new ItemRatDecoration("rat_wheel");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ghost_pirat_ectoplasm")
+    public static Item GHOST_PIRAT_ECTOPLASM = new ItemGeneric("ghost_pirat_ectoplasm", 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ghost_pirat_cutlass")
+    public static Item GHOST_PIRAT_CUTLASS = new ItemPiratCutlass("ghost_pirat_cutlass", GHOST_CUTLASS_MATERIAL);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ghost_pirat_hat")
+    public static Item GHOST_PIRAT_HAT = new ItemHat("ghost_pirat_hat", 12);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":aviator_hat")
+    public static Item AVIATOR_HAT = new ItemHat("aviator_hat", 13);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":exterminator_hat")
+    public static Item EXTERMINATOR_HAT = new ItemHat("exterminator_hat", 14);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":military_hat")
+    public static Item MILITARY_HAT = new ItemHat("military_hat", 15);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":dutchrat_wheel")
+    public static Item DUTCHRAT_WHEEL = new ItemGeneric("dutchrat_wheel");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":biplane_wing")
+    public static Item BIPLANE_WING = new ItemGeneric("biplane_wing");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":raw_oratchalcum")
+    public static Item RAW_ORATCHALCUM = new ItemGeneric("raw_oratchalcum");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":oratchalcum_nugget")
+    public static Item ORATCHALCUM_NUGGET = new ItemGeneric("oratchalcum_nugget");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":oratchalcum_ingot")
+    public static Item ORATCHALCUM_INGOT = new ItemGeneric("oratchalcum_ingot");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":pirat_door")
+    public static Item PIRAT_DOOR = new ItemDoorNamed(RatsBlockRegistry.PIRAT_DOOR, "pirat_door");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_helmet")
+    public static Item RATLANTIS_HELMET = new ItemRatlantisGear.Armor(EntityEquipmentSlot.HEAD, "ratlantis_helmet");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_chestplate")
+    public static Item RATLANTIS_CHESTPLATE = new ItemRatlantisGear.Armor(EntityEquipmentSlot.CHEST, "ratlantis_chestplate");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_leggings")
+    public static Item RATLANTIS_LEGGINGS = new ItemRatlantisGear.Armor(EntityEquipmentSlot.LEGS, "ratlantis_leggings");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_boots")
+    public static Item RATLANTIS_BOOTS = new ItemRatlantisGear.Armor(EntityEquipmentSlot.FEET, "ratlantis_boots");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_sword")
+    public static Item RATLANTIS_SWORD = new ItemRatlantisGear.Sword();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_pickaxe")
+    public static Item RATLANTIS_PICKAXE = new ItemRatlantisGear.Pickaxe();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_axe")
+    public static Item RATLANTIS_AXE = new ItemRatlantisGear.Axe();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_shovel")
+    public static Item RATLANTIS_SHOVEL = new ItemRatlantisGear.Shovel();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_hoe")
+    public static Item RATLANTIS_HOE = new ItemRatlantisGear.Hoe();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_bow")
+    public static Item RATLANTIS_BOW = new ItemRatlantisGear.Bow();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratbow_essence")
+    public static Item RATBOW_ESSENCE = new ItemRatbowEssence();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":patrol_stick")
+    public static Item PATROL_STICK = new ItemPatrolStick();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_ethereal")
+    public static Item RAT_UPGRADE_ETHEREAL = new ItemRatUpgrade("rat_upgrade_ethereal", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_idol")
+    public static Item RAT_UPGRADE_IDOL = new ItemRatUpgrade("rat_upgrade_idol", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_bow")
+    public static Item RAT_UPGRADE_BOW = new ItemRatUpgrade("rat_upgrade_bow", 1, 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_crossbow")
+    public static Item RAT_UPGRADE_CROSSBOW = new ItemRatUpgrade("rat_upgrade_crossbow", 1, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_gardener")
+    public static Item RAT_UPGRADE_GARDENER = new ItemRatUpgrade("rat_upgrade_gardener", 1, 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_bottler")
+    public static Item RAT_UPGRADE_BOTTLER = new ItemRatUpgrade("rat_upgrade_bottler", 1, 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_pickpocket")
+    public static Item RAT_UPGRADE_PICKPOCKET = new ItemRatUpgrade("rat_upgrade_pickpocket", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_mob_filter")
+    public static Item RAT_UPGRADE_MOB_FILTER = new ItemMobFilter();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_miner_ore")
+    public static Item RAT_UPGRADE_MINER_ORE = new ItemRatUpgrade("rat_upgrade_miner_ore", 1, 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_basic_mount")
+    public static Item RAT_UPGRADE_BASIC_MOUNT = new ItemRatUpgrade("rat_upgrade_basic_mount", 0, 1);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_chicken_mount")
+    public static Item RAT_UPGRADE_CHICKEN_MOUNT = new ItemRatUpgrade("rat_upgrade_chicken_mount", 1, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_golem_mount")
+    public static Item RAT_UPGRADE_GOLEM_MOUNT = new ItemRatUpgrade("rat_upgrade_golem_mount", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_beast_mount")
+    public static Item RAT_UPGRADE_BEAST_MOUNT = new ItemRatUpgrade("rat_upgrade_beast_mount", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_automaton_mount")
+    public static Item RAT_UPGRADE_AUTOMATON_MOUNT = new ItemRatUpgrade("rat_upgrade_automaton_mount", 3, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_biplane_mount")
+    public static Item RAT_UPGRADE_BIPLANE_MOUNT = new ItemRatUpgrade("rat_upgrade_biplane_mount", 3, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_quarry")
+    public static Item RAT_UPGRADE_QUARRY = new ItemRatUpgrade("rat_upgrade_quarry", 2, 2);
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratbot_barrel")
+    public static Item RATBOT_BARREL = new ItemGeneric("ratbot_barrel");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":charged_ratbot_barrel")
+    public static Item CHARGED_RATBOT_BARREL = new ItemGeneric("charged_ratbot_barrel");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rattling_gun")
+    public static Item RATTLING_GUN = new ItemRattlingGun();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_paw")
+    public static Item RAT_PAW = new ItemGeneric("rat_paw");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":golden_rat_skull")
+    public static Item GOLDEN_RAT_SKULL = new ItemGeneric("golden_rat_skull");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":corrupt_rat_skull")
+    public static Item CORRUPT_RAT_SKULL = new ItemGeneric("corrupt_rat_skull");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":ratlantis_rat_skull")
+    public static Item RATLANTIS_RAT_SKULL = new ItemGeneric("ratlantis_rat_skull");
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":gilded_rat_flute")
+    public static Item GILDED_RAT_FLUTE = new ItemGildedRatFlute();
+    @GameRegistry.ObjectHolder(RatsMod.MODID + ":blue_cheese")
+    public static Item BLUE_CHEESE = new ItemGenericFood(3, 0.5F, false, "blue_cheese");
+
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":confit_byaldi")
     public static Item CONFIT_BYALDI = new ItemGenericFood(100, 10F, false, "confit_byaldi").setPotionEffect(new PotionEffect(RatsMod.CONFIT_BYALDI_POTION, 1800, 0), 1);
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":potato_pancake")
@@ -285,6 +387,12 @@ public class RatsItemRegistry {
     public static Item RAT_UPGRADE_WHITELIST = new ItemRatListUpgrade("rat_upgrade_whitelist", 0, 3, true);
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_flight")
     public static Item RAT_UPGRADE_FLIGHT = new ItemRatUpgrade("rat_upgrade_flight", 0, 3);
+    /** Rats 1.20 bee upgrade: flight (feathery wings), poison bite, now and then makes nearby crops grow */
+    public static Item RAT_UPGRADE_BEE = new ItemRatUpgrade("rat_upgrade_bee", 1, 3);
+    public static Item CHEESE_BANNER_PATTERN = new ItemRatBannerPattern("cheese", "rtc");
+    public static Item RAT_BANNER_PATTERN = new ItemRatBannerPattern("rat", "rtr");
+    public static Item RAT_AND_CROSSBONES_BANNER_PATTERN = new ItemRatBannerPattern("rat_and_crossbones", "rtx");
+    public static Item RAT_AND_SICKLE_BANNER_PATTERN = new ItemRatBannerPattern("rat_and_sickle", "rts");
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_dragon")
     public static Item RAT_UPGRADE_DRAGON = new ItemRatUpgrade("rat_upgrade_dragon", 1, 5);
     @GameRegistry.ObjectHolder(RatsMod.MODID + ":rat_upgrade_aquatic")

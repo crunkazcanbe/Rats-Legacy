@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "rats:pirat_pressure_plate_up"
+  },
+  "powered=true": {
+   "model": "rats:pirat_pressure_plate_down"
+  }
+ }
+}

@@ -28,23 +28,37 @@ import java.util.Random;
 
 public class BlockGarbage extends BlockFalling {
     public BlockGarbage() {
+        this("garbage_pile");
+    }
+
+    protected BlockGarbage(String name) {
         super(Material.GROUND);
         this.setHardness(0.7F);
         this.setSoundType(SoundType.GROUND);
         this.setCreativeTab(RatsMod.TAB);
-        this.setTranslationKey("rats.garbage_pile");
-        this.setRegistryName(RatsMod.MODID, "garbage_pile");
+        this.setTranslationKey("rats." + name);
+        this.setRegistryName(RatsMod.MODID, name);
         this.setTickRandomly(true);
+    }
+
+    /** Rats 1.20 garbage variants: what spawns on top (null = nothing this tick). */
+    protected net.minecraft.entity.EntityLiving createSpawn(World world) {
+        return new EntityRat(world);
+    }
+
+    protected void prepareSpawn(net.minecraft.entity.EntityLiving mob) {
     }
 
     @Override
     public void updateTick(@Nonnull World world, @Nonnull BlockPos pos, @Nonnull IBlockState state, @Nonnull Random rand) {
         super.updateTick(world, pos, state, rand);
         if(rand.nextFloat() <= 0.5){
-            EntityRat rat = new EntityRat(world);
+            net.minecraft.entity.EntityLiving rat = createSpawn(world);
+            if (rat == null) return;
             rat.setLocationAndAngles(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0, 0);
             if(rat.getCanSpawnHere() && !rat.isEntityInsideOpaqueBlock() && rat.isNotColliding()){
                 rat.onInitialSpawn(world.getDifficultyForLocation(pos), null);
+                prepareSpawn(rat);
                 if(!world.isRemote){
                     world.spawnEntity(rat);
                 }
@@ -53,7 +67,7 @@ public class BlockGarbage extends BlockFalling {
     }
 
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-        tooltip.add(I18n.format("tile.rats.garbage_pile.desc"));
+        tooltip.add(I18n.format(this.getTranslationKey() + ".desc"));
     }
 
     public Item getItemDropped(IBlockState state, Random rand, int fortune) {
@@ -67,7 +81,7 @@ public class BlockGarbage extends BlockFalling {
 
     @Deprecated
     public boolean canEntitySpawn(IBlockState state, Entity entityIn) {
-        return entityIn instanceof EntityRat;
+        return entityIn instanceof EntityRat || entityIn instanceof com.github.alexthe666.rats.server.entity.EntityIllagerPiper;
     }
 
     @SideOnly(Side.CLIENT)

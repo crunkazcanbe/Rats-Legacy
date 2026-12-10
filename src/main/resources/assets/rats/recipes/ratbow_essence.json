@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "DDD",
+  "DED",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "dye"
+  },
+  "E": {
+   "item": "rats:plague_essence"
+  }
+ },
+ "result": {
+  "item": "rats:ratbow_essence"
+ }
+}

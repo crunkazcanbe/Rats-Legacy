@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  " E ",
+  "ECE",
+  " E "
+ ],
+ "key": {
+  "C": {
+   "item": "rats:pirat_cutlass"
+  },
+  "E": {
+   "item": "rats:ghost_pirat_ectoplasm"
+  }
+ },
+ "result": {
+  "item": "rats:ghost_pirat_cutlass",
+  "count": 1
+ }
+}

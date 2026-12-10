@@ -1,0 +1,31 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "GCG",
+  "SUS",
+  "GRG"
+ ],
+ "key": {
+  "C": {
+   "item": "rats:rat_king_crown"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "blockGold"
+  },
+  "R": {
+   "item": "minecraft:golden_apple",
+   "data": 0
+  },
+  "S": {
+   "item": "rats:golden_rat_skull"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_idol",
+  "count": 1
+ }
+}

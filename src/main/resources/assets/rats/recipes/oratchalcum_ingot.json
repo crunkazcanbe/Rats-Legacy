@@ -1,0 +1,17 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "NNN",
+  "NNN",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "rats:oratchalcum_nugget"
+  }
+ },
+ "result": {
+  "item": "rats:oratchalcum_ingot",
+  "count": 1
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "OGO",
+  "GAG",
+  "OGO"
+ ],
+ "key": {
+  "O": {
+   "item": "rats:oratchalcum_ingot"
+  },
+  "G": {
+   "item": "rats:gem_of_ratlantis"
+  },
+  "A": {
+   "item": "rats:arcane_technology"
+  }
+ },
+ "result": {
+  "item": "rats:ratlantis_reactor",
+  "count": 1
+ }
+}

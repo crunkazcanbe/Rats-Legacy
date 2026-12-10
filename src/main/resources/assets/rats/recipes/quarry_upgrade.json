@@ -1,0 +1,26 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "PFP",
+  "FUF",
+  "CCC"
+ ],
+ "key": {
+  "P": {
+   "item": "rats:rat_paw"
+  },
+  "F": {
+   "item": "rats:filth"
+  },
+  "U": {
+   "item": "rats:rat_upgrade_basic"
+  },
+  "C": {
+   "item": "rats:block_of_blue_cheese"
+  }
+ },
+ "result": {
+  "item": "rats:rat_upgrade_quarry",
+  "count": 3
+ }
+}

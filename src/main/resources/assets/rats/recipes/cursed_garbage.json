@@ -1,0 +1,20 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "GGG",
+  "GPG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "rats:garbage_pile"
+  },
+  "P": {
+   "item": "rats:plague_essence"
+  }
+ },
+ "result": {
+  "item": "rats:cursed_garbage",
+  "count": 8
+ }
+}
